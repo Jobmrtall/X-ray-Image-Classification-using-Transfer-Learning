@@ -133,12 +133,12 @@ def page_performance():
     st.caption(f"Held-out test set of {t['n']:,} images, never used for training, tuning or calibration. "
                f"95% confidence intervals from 1,000 bootstrap resamples.")
     k = st.columns(4)
-    k[0].metric("Accuracy", f"{t['accuracy']:.1%}", f"95% CI {t['accuracy_95ci'][0]:.1%}–{t['accuracy_95ci'][1]:.1%}",
-                delta_color="off")
-    k[1].metric("Macro F1", f"{t['macro_f1']:.3f}", f"95% CI {t['macro_f1_95ci'][0]:.3f}–{t['macro_f1_95ci'][1]:.3f}",
-                delta_color="off")
-    k[2].metric("Balanced accuracy", f"{t['balanced_accuracy']:.1%}")
-    k[3].metric("Macro ROC AUC", f"{t['macro_auc_ovr']:.3f}")
+    k[0].metric("Accuracy", f"{t['accuracy']:.1%}", f"CI {t['accuracy_95ci'][0]:.0%}–{t['accuracy_95ci'][1]:.0%}",
+                delta_color="off", help="95% bootstrap confidence interval shown below the value")
+    k[1].metric("Macro F1", f"{t['macro_f1']:.3f}", f"CI {t['macro_f1_95ci'][0]:.2f}–{t['macro_f1_95ci'][1]:.2f}",
+                delta_color="off", help="Average F1 across the three classes, with 95% bootstrap CI")
+    k[2].metric("Bal. accuracy", f"{t['balanced_accuracy']:.1%}", help="Mean sensitivity across classes")
+    k[3].metric("ROC AUC", f"{t['macro_auc_ovr']:.3f}", help="Macro average, one class vs. rest")
 
     st.subheader("Per class")
     pc = pd.DataFrame(t["per_class"]).T.rename(index=C.DISPLAY_NAMES)

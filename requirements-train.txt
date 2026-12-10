@@ -1,0 +1,5 @@
+# Training extras. Google Colab already has torch, torchvision, pandas and numpy with GPU support,
+# so this file deliberately does not pin them.
+torchxrayvision>=1.3
+scikit-learn>=1.5
+pytest>=8.0

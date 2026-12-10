@@ -125,14 +125,6 @@ Python · PyTorch · torchvision · torchxrayvision · scikit-learn · pandas ·
 └── tests/                        # Unit tests (no data or GPU required)
 ```
 
-## Reproducibility
-
-```bash
-pip install -r requirements.txt
-PYTHONPATH=src python -m xray_classifier.train --data-dir data   # data/train and data/test, one folder per class
-pytest -q
-```
-
 ## References
 
 - Cohen, J. P. et al. (2022). TorchXRayVision: A library of chest X-ray datasets and models. *MIDL*.

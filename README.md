@@ -4,11 +4,14 @@
 chest X-rays. Predictions come with calibrated confidence, Grad-CAM visual explanations and an interactive
 dashboard.**
 
-![Python](https://img.shields.io/badge/Python-3.13-3776ab?logo=python&logoColor=white)
+[![Live app](https://img.shields.io/badge/Live%20app-Streamlit-ff4b4b?logo=streamlit&logoColor=white)](https://eyob-xray-classifier.streamlit.app)
+![Python](https://img.shields.io/badge/Python-3.12-3776ab?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c?logo=pytorch&logoColor=white)
 ![torchxrayvision](https://img.shields.io/badge/torchxrayvision-DenseNet--121-6a5acd)
 ![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-ff4b4b?logo=streamlit&logoColor=white)
 ![License](https://img.shields.io/badge/license-AGPL--3.0-informational)
+
+**Live dashboard:** [eyob-xray-classifier.streamlit.app](https://eyob-xray-classifier.streamlit.app)
 
 > **Research and portfolio project. Not a medical device and not intended for diagnosis.**
 
@@ -53,19 +56,44 @@ the image regions behind each prediction.
 
 ## Results
 
-**Baseline (first version)** on the 1,288-image test set:
+Evaluated once on the held-out test set of 1,288 images, which was never used for training, model selection or
+calibration. The figures in brackets are 95% bootstrap confidence intervals.
 
-| Class | Precision | Recall (sensitivity) | F1 | Test images |
-|---|---|---|---|---|
-| COVID-19 | 0.65 | 0.80 | 0.72 | 116 |
-| Normal | 0.79 | 0.94 | 0.86 | 317 |
-| Pneumonia | 0.96 | 0.87 | 0.91 | 855 |
-| **Overall** | accuracy **0.88** | macro recall 0.87 | macro F1 **0.83** | 1,288 |
+| Metric | First version | **Current model** |
+|---|---|---|
+| Accuracy | 0.880 | **0.908** (0.892–0.923) |
+| Macro F1 | 0.830 | **0.898** (0.879–0.917) |
+| Balanced accuracy | 0.870 | **0.942** |
+| Macro ROC AUC (one vs. rest) | n/a | **0.989** |
 
-The refined pipeline addresses the main weaknesses behind these numbers. It fixes the checkpoint selection, removes
-the class-specific augmentation, and selects on macro-F1 so that COVID-19 precision counts. Its test results, with
-confidence intervals, calibration and ROC curves, are written to `models/metrics.json` and shown on the dashboard's
-*Model performance* page.
+**Per class (current model)**
+
+| Class | Sensitivity | Specificity | Precision | F1 | ROC AUC | Test images |
+|---|---|---|---|---|---|---|
+| COVID-19 | 1.000 | 0.980 | 0.829 | 0.906 | 1.000 | 116 |
+| Normal | 0.943 | 0.919 | 0.791 | 0.860 | 0.983 | 317 |
+| Pneumonia | 0.882 | 0.963 | 0.979 | 0.928 | 0.983 | 855 |
+
+**Confusion matrix (rows = actual, columns = predicted)**
+
+| | COVID-19 | Normal | Pneumonia |
+|---|---|---|---|
+| **COVID-19** | 116 | 0 | 0 |
+| **Normal** | 2 | 299 | 16 |
+| **Pneumonia** | 22 | 79 | 754 |
+
+**Interpretation**
+
+- **Macro F1 rose from 0.83 to 0.90**, and COVID-19 F1 from 0.72 to 0.91. The minority class benefited most from
+  the corrected checkpoint selection and the removal of class-specific augmentation.
+- **The main remaining error is Pneumonia predicted as Normal** (79 of 855 images). Pneumonia sensitivity is 0.88,
+  and this is the error with the greatest clinical cost.
+- **The perfect COVID-19 separation (AUC 1.000) should be read with caution.** COVID-19 images come from different
+  (mostly adult) sources than the paediatric Normal and Pneumonia images, so part of this separation probably
+  reflects source differences rather than disease (see [Limitations](#limitations)).
+- Training removed 31 duplicate images and found no overlap between the training and test sets. Early stopping
+  selected fine-tuning epoch 16 of 21, and the fitted temperature (0.53) sharpens the probabilities, which label
+  smoothing had made underconfident.
 
 ## Interactive dashboard
 

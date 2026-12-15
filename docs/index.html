@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest X-ray AI Classifier</title>
+<meta name="description" content="Upload a chest X-ray and get a calibrated COVID-19 / Normal / Pneumonia prediction with a Grad-CAM heat map showing the regions behind it. DenseNet-121 pretrained on chest radiographs, fine-tuned in PyTorch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chest X-ray AI Classifier">
+<meta property="og:description" content="Upload a chest X-ray and get a calibrated COVID-19 / Normal / Pneumonia prediction with a Grad-CAM heat map showing the regions behind it. DenseNet-121 pretrained on chest radiographs, fine-tuned in PyTorch.">
+<meta property="og:url" content="https://jobmrtall.github.io/X-ray-Image-Classification-using-Transfer-Learning/">
+<meta property="og:image" content="https://jobmrtall.github.io/X-ray-Image-Classification-using-Transfer-Learning/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jobmrtall.github.io/X-ray-Image-Classification-using-Transfer-Learning/preview.png">
+<style>
+  :root { --ink:#14213d; --muted:#5b6475; --bg:#f7f8fb; --accent:#d9431e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  main { max-width:880px; margin:0 auto; padding:48px 22px 56px; }
+  .bar { height:6px; background:var(--accent); }
+  h1 { font-size:clamp(28px,5vw,40px); margin:0 0 8px; line-height:1.15; }
+  .lede { font-size:18px; color:var(--muted); margin:0 0 28px; }
+  .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:18px; padding:14px 26px; border-radius:10px; }
+  .cta:hover { filter:brightness(1.08); }
+  .secondary { display:inline-block; margin:12px 0 0 18px; color:var(--ink); font-weight:600; white-space:nowrap; }
+  .note { font-size:14px; color:var(--muted); margin:12px 0 32px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin:0 0 32px; }
+  .stat { background:#fff; border:1px solid #e3e6ee; border-radius:10px; padding:16px; }
+  .stat b { display:block; font-size:26px; color:var(--accent); }
+  .stat span { font-size:14px; color:var(--muted); }
+  img { width:100%; height:auto; border:1px solid #e3e6ee; border-radius:10px; }
+  h2 { font-size:20px; margin:36px 0 8px; }
+  ul { padding-left:20px; }
+  .warn { background:#fff7e6; border:1px solid #f3d89a; border-radius:10px; padding:12px 16px; font-size:15px; }
+  footer { margin-top:40px; font-size:14px; color:var(--muted); }
+  footer a { color:var(--ink); }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<main>
+  <h1>Chest X-ray AI Classifier</h1>
+  <p class="lede">Upload a chest X-ray and get a calibrated COVID-19 / Normal / Pneumonia prediction with a Grad-CAM heat map showing the regions behind it. DenseNet-121 pretrained on chest radiographs, fine-tuned in PyTorch.</p>
+  <a class="cta" href="https://eyob-xray-classifier.streamlit.app">Launch the live app &rarr;</a>
+  <a class="secondary" href="https://github.com/Jobmrtall/X-ray-Image-Classification-using-Transfer-Learning">View the code</a>
+  <p class="note">Hosted free on Streamlit Community Cloud. If the app has been idle it may show a &ldquo;wake up&rdquo; button and take about 30 seconds to start.</p>
+  <div class="stats"><div class="stat"><b>0.989</b><span>macro ROC AUC</span></div><div class="stat"><b>90.8%</b><span>accuracy (95% CI 89.2–92.3%)</span></div><div class="stat"><b>0.898</b><span>macro F1</span></div><div class="stat"><b>1,288</b><span>held-out test images</span></div></div>
+  <img src="preview.png" alt="Model summary and test-set confusion matrix">
+  <h2>What you can do in the app</h2>
+  <ul><li>Classify one or more radiographs, with calibrated probabilities and low-confidence flags</li><li>See a Grad-CAM overlay with adjustable opacity, and export results as CSV</li><li>Explore model performance: confidence intervals, ROC curves, confusion matrix and misclassified images</li><li>Read the model card: intended use, data, method and known limitations</li></ul>
+  <p class="warn"><b>Research and portfolio project.</b> Not a medical device and not intended for diagnosis.</p>
+  <footer>Built by Eyob Mulugeta Berhanu &middot; <a href="https://github.com/Jobmrtall">GitHub</a> &middot; <a href="https://github.com/Jobmrtall/X-ray-Image-Classification-using-Transfer-Learning#readme">Full methods and results</a></footer>
+</main>
+</body>
+</html>
